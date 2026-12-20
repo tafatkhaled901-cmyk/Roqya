@@ -118,3 +118,10 @@ mark { background: #f3e3b3; color: inherit; border-radius: 3px; }
 .btn.play { background: var(--accent); border-color: var(--accent); color: #fff; }
 .btn.play:hover, .btn.play:focus-visible { color: #fff; opacity: .9; }
 .play-status { align-self: center; font-size: .85rem; color: var(--accent); }
+
+/* ---------- installation de l'application ---------- */
+.install { margin: 1rem auto .9rem; max-width: 32rem; }
+.install[hidden], .install-help[hidden] { display: none; }
+.install-btn { background: #d4b25e; color: #1f2a26; border: 0; font-weight: 600; font-size: 1rem; padding: .7rem 1.3rem; }
+.install-btn:hover { filter: brightness(1.05); }
+.install-help { font-size: .9rem; margin: .6rem 0 0; color: #fff; opacity: .95; }

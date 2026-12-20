@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import functools
+import hashlib
 import html
 import http.server
 import json
@@ -119,6 +120,19 @@ def build() -> None:
     page = page.replace("{{COUNT}}", str(len(doc["entrees"])))
     (OUT / "index.html").write_text(page, encoding="utf-8")
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+
+    # Application installable (PWA) : manifeste + service worker hors connexion.
+    shutil.copy(ROOT / "templates" / "manifest.webmanifest", OUT / "manifest.webmanifest")
+    files = ["./"] + sorted(
+        f.relative_to(OUT).as_posix() for f in OUT.rglob("*")
+        if f.is_file() and f.name not in (".nojekyll", "index.html")
+    )
+    version = hashlib.sha256(
+        b"".join((OUT / f).read_bytes() for f in ["index.html"] + files[1:])
+    ).hexdigest()[:12]
+    sw = (ROOT / "templates" / "sw.js").read_text(encoding="utf-8")
+    sw = sw.replace("{{VERSION}}", version).replace("{{FILES}}", json.dumps(files))
+    (OUT / "sw.js").write_text(sw, encoding="utf-8")
     print(f"Site généré dans {OUT.relative_to(ROOT)}/ ({len(doc['entrees'])} entrées).")
 
 

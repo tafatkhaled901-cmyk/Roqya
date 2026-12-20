@@ -139,3 +139,10 @@ Si plus tard vous voulez des comptes utilisateurs ou une base de données, il fa
 ## Licence
 
 Code : libre d'utilisation. Texte et traduction du Coran : selon les conditions de Tanzil (usage non commercial, avec attribution) et CC BY-SA 4.0 pour `quran-json`.
+
+## Application installable (PWA)
+
+Le site est aussi une application : en ouvrant https://tafatkhaled901-cmyk.github.io/Roqya/ sur Android (Chrome), le bouton **📲 Installer l'application** l'ajoute à l'écran d'accueil comme une vraie appli. Sur iPhone : Safari → Partager → « Sur l'écran d'accueil ».
+
+- `templates/manifest.webmanifest` : nom, couleurs et icônes (`static/icons/`).
+- `templates/sw.js` : service worker généré par `build.py` (liste des fichiers + version). Une fois installée, l'application fonctionne hors connexion, y compris l'audio des invocations ; les récitations des versets demandent Internet.

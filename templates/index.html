@@ -9,6 +9,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="static/style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f6f5e">
+  <link rel="icon" href="static/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Roqya">
 </head>
 <body>
   <header class="site-header">
@@ -16,6 +22,10 @@
       <p class="basmala" lang="ar" dir="rtl">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
       <h1>Roqya</h1>
       <p class="subtitle">Versets du Coran et invocations authentiques, avec leurs références</p>
+      <div class="install" id="install" hidden>
+        <button type="button" class="btn install-btn" id="install-btn">📲 Installer l'application</button>
+        <p class="install-help" id="install-help" hidden></p>
+      </div>
       <nav class="tabs" aria-label="Sections">
         <a href="#textes" class="tab">Textes ({{COUNT}})</a>
         <a href="#guide" class="tab">Guide pratique</a>
@@ -130,5 +140,6 @@
 
   <script id="ruqyah-data" type="application/json">{{DATA}}</script>
   <script src="static/app.js"></script>
+  <script src="static/install.js"></script>
 </body>
 </html>
