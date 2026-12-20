@@ -53,7 +53,9 @@ Aucune dépendance à installer : seule la bibliothèque standard de Python 3.9+
 }
 ```
 
-Catégories disponibles : `protection`, `guerison`, `mauvais_oeil`, `sorcellerie`, `apaisement`, `sommeil`, `fondements`.
+Catégories disponibles : `protection`, `guerison`, `mauvais_oeil`, `sorcellerie`, `apaisement`, `sommeil`, `matin_soir`, `waswas`, `fondements`.
+
+Chaque preuve a un champ `degre` (ex. « Sahih (recueil authentique) », « Hasan (Al-Albânî) »). Les hadiths jugés faibles sont exclus.
 
 `build.py` refuse de générer le site si un champ manque, si une catégorie est inconnue,
 ou si un hadith n'a pas de preuve avec lien de vérification.
@@ -67,10 +69,13 @@ ou si un hadith n'a pas de preuve avec lien de vérification.
 | Translittération du Coran | Tanzil, légèrement adaptée pour le français (approximative) |
 | Hadiths | Texte arabe et numéro vérifiés un par un sur [sunnah.com](https://sunnah.com) (numérotation sunnah.com) ; traduction du sens rédigée pour ce projet |
 
-Hadiths utilisés : Bukhari 2311, 3371, 5009, 5017, 5736, 5738, 5740, 5743, 5749, 6324, 6346, 6369, 6986, 7044 ;
-Muslim 2186, 2200, 2202, 2262, 2708a.
-Les versets lus contre la sorcellerie (7:117-122, 10:81-82, 20:69) sont signalés comme une pratique de savants,
-sans hadith qui les prescrive précisément.
+Hadiths utilisés (53 fiches au total) :
+- Sahih al-Bukhari : 247, 2311, 3276, 3282, 3293, 3371, 5009, 5016, 5017, 5445, 5678, 5736, 5738, 5740, 5742, 5743, 5745, 5749, 6324, 6346, 6369, 6986, 7044
+- Sahih Muslim : 780, 804a, 2186, 2188, 2200, 2202, 2203a, 2204, 2262, 2708a, 2709a
+- Sunan Abî Dâwûd : 3106, 3896, 5082, 5088, 5090 (degré selon Al-Albânî)
+- Jâmi' at-Tirmidhî : 3388, 3505, 3575 ; Sunan Ibn Mâjah : 3509 (degré selon Darussalam)
+Les versets couramment lus en roqya (sorcellerie, djinns, mauvais œil, versets de la guérison, etc.) sont signalés comme une pratique de savants,
+sans hadith qui en fixe précisément la liste.
 
 **Avant de publier, faites relire le contenu par une personne de science.**
 

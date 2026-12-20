@@ -22,7 +22,7 @@
     text: norm(
       [
         e.titre_fr, e.reference, e.traduction_fr, e.translitteration, e.texte_arabe,
-        (e.situations || []).join(" "), cats[e.categorie]?.nom_fr, e.note,
+        (e.situations || []).join(" "), cats[e.categorie]?.nom_fr, e.note, e.degre,
         (e.preuves || []).map((p) => `${p.recueil} ${p.numero} ${p.resume_fr}`).join(" "),
       ].join(" ")
     ),
@@ -73,7 +73,8 @@
     const proofs = (e.preuves || [])
       .map(
         (p) => `<div class="proof">
-          <strong>${esc(p.recueil)} ${esc(p.numero)}</strong> —
+          <strong>${esc(p.recueil)} ${esc(p.numero)}</strong>
+          ${p.degre ? `<span class="badge grade">${esc(p.degre)}</span>` : ""} —
           <a href="${esc(p.lien)}" target="_blank" rel="noopener">vérifier sur sunnah.com ↗</a>
           <p>${esc(p.resume_fr)}</p>
           ${p.extrait_arabe ? `<p class="arabic hadith" lang="ar" dir="rtl">${esc(p.extrait_arabe)}</p>` : ""}
@@ -86,7 +87,7 @@
       <div class="card-head">
         <h3>${esc(e.titre_fr)}</h3>
         <div class="badges">
-          <span class="badge ${isQuran ? "coran" : ""}">${isQuran ? "Coran" : "Hadith sahih"}</span>
+          <span class="badge ${isQuran ? "coran" : ""}">${isQuran ? "Coran" : "Hadith · " + esc(e.degre || "Sahih")}</span>
           <span class="badge">${cat ? cat.icone + " " + esc(cat.nom_fr) : ""}</span>
         </div>
       </div>

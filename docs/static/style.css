@@ -113,3 +113,4 @@ details.proofs summary { cursor: pointer; color: var(--accent); font-weight: 500
 }
 .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
 mark { background: #f3e3b3; color: inherit; border-radius: 3px; }
+.badge.grade { margin: 0 .2rem; }
