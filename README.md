@@ -64,7 +64,7 @@ ou si un hadith n'a pas de preuve avec lien de vérification.
 
 Chaque fiche a un bouton **🔊 Écouter** :
 - **Versets du Coran** : récitation verset par verset depuis [everyayah.com](https://everyayah.com) (Al-Afasy, Al-Husary ou Abdul Basit, au choix). Les versets à jouer sont déduits automatiquement de la `reference` par `build.py` (champ `audio` dans `docs/data.json`) ; une fiche hadith peut préciser `audio_ayat` (ex. `[[112,1,4]]`).
-- **Invocations des hadiths** : lues par la voix de synthèse arabe de l'appareil (prononciation approximative).
+- **Invocations des hadiths** : fichiers MP3 arabes pré-générés (voix Google via gTTS) dans `static/audio/<id>.mp3`, donc lisibles sur tous les téléphones sans réglage. Pour une nouvelle invocation : `pip install gTTS`, `python tools/generer_audio.py` puis `python build.py`. Sans fichier MP3, le site se rabat sur la voix de synthèse de l'appareil.
 - Le menu « Répéter » permet d'écouter 1, 3 ou 7 fois.
 
 ## Sources et fiabilité

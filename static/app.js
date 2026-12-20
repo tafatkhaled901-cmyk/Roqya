@@ -114,7 +114,7 @@
       ${proofs ? `<details class="proofs"><summary>Preuve(s) et référence(s) — ${e.preuves.length}</summary>${proofs}</details>` : ""}
 
       <div class="actions">
-        <button class="btn play" data-play="${esc(e.id)}">${e.audio && e.audio.length ? "🔊 Écouter la récitation" : "🔊 Écouter (voix de synthèse)"}</button>
+        <button class="btn play" data-play="${esc(e.id)}">${playLabel(e)}</button>
         <span class="play-status" data-status="${esc(e.id)}"></span>
         <button class="btn" data-copy="ar" data-id="${esc(e.id)}">📋 Copier l'arabe</button>
         <button class="btn" data-copy="all" data-id="${esc(e.id)}">📋 Copier tout</button>
@@ -209,6 +209,10 @@
   });
 
   // ---------- audio ----------
+  function playLabel(e) {
+    if (e && e.audio && e.audio.length) return "🔊 Écouter la récitation";
+    return "🔊 Écouter";
+  }
   const player = { id: null, audio: null, token: 0 };
   const pad = (n) => String(n).padStart(3, "0");
 
@@ -218,8 +222,7 @@
     const btn = document.querySelector(`[data-play="${id}"]`);
     if (btn) {
       const e = data.entrees.find((x) => x.id === id);
-      const label = e && e.audio && e.audio.length ? "🔊 Écouter la récitation" : "🔊 Écouter (voix de synthèse)";
-      btn.textContent = txt ? "⏹ Arrêter" : label;
+      btn.textContent = txt ? "⏹ Arrêter" : playLabel(e);
     }
   }
 
@@ -240,6 +243,7 @@
     player.id = id;
     const repeat = parseInt($("#repeat").value, 10) || 1;
     if (e.audio && e.audio.length) playAyat(e, repeat, player.token);
+    else if (e.audio_fichier) playFile(e, repeat, player.token);
     else speak(e, repeat, player.token);
   }
 
@@ -261,6 +265,22 @@
       au.play().catch(() => { if (token === player.token) { stopPlay(); toast("Lecture bloquée par le navigateur"); } });
     };
     next();
+  }
+
+  function playFile(e, repeat, token) {
+    let round = 1;
+    const once = () => {
+      if (token !== player.token) return;
+      if (round > repeat) { stopPlay(); toast("Lecture terminée"); return; }
+      setStatus(e.id, repeat > 1 ? `Lecture ${round}/${repeat}` : "Lecture…");
+      const au = new Audio(e.audio_fichier);
+      player.audio = au;
+      round++;
+      au.onended = once;
+      au.onerror = () => { if (token === player.token) { stopPlay(); toast("Audio indisponible (connexion ?)"); } };
+      au.play().catch(() => { if (token === player.token) { stopPlay(); toast("Lecture bloquée par le navigateur"); } });
+    };
+    once();
   }
 
   function speak(e, repeat, token) {

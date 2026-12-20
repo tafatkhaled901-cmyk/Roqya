@@ -100,6 +100,9 @@ def build() -> None:
 
     for e in doc["entrees"]:
         e["audio"] = audio_ayat(e)
+        # Fichier MP3 pré-généré pour les invocations (voir tools/generer_audio.py)
+        mp3 = STATIC / "audio" / f"{e['id']}.mp3"
+        e["audio_fichier"] = f"static/audio/{e['id']}.mp3" if mp3.exists() else None
 
     if OUT.exists():
         shutil.rmtree(OUT)
