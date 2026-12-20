@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="Versets du Coran et invocations authentiques (sahih) pour la roqya, avec texte arabe, translittération, traduction française et méthode pratique.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="basmala" lang="ar" dir="rtl">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</p>
+      <h1>Roqya</h1>
+      <p class="subtitle">Versets du Coran et invocations authentiques, avec leurs références</p>
+      <nav class="tabs" aria-label="Sections">
+        <a href="#textes" class="tab">Textes ({{COUNT}})</a>
+        <a href="#guide" class="tab">Guide pratique</a>
+        <a href="#sources" class="tab">Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <aside class="notice" role="note">
+      <strong>Important :</strong> la roqya ne remplace pas un avis ni un suivi médical.
+      En cas de problème de santé (physique ou psychologique), consultez un professionnel de santé.
+    </aside>
+
+    <section id="textes" aria-labelledby="textes-title">
+      <h2 id="textes-title" class="visually-hidden">Textes</h2>
+
+      <div class="controls">
+        <label class="search">
+          <span class="visually-hidden">Rechercher</span>
+          <input id="q" type="search" placeholder="Rechercher : sommeil, mauvais œil, Fâtiha, Muslim 2186…" autocomplete="off">
+        </label>
+        <div id="chips" class="chips" role="group" aria-label="Filtrer par catégorie"></div>
+        <div class="toggles" role="group" aria-label="Affichage">
+          <label><input type="checkbox" id="show-ar" checked> Arabe</label>
+          <label><input type="checkbox" id="show-tr" checked> Translittération</label>
+          <label><input type="checkbox" id="show-fr" checked> Traduction</label>
+          <label class="size">Taille arabe
+            <input type="range" id="ar-size" min="1.2" max="2.6" step="0.1" value="1.7">
+          </label>
+        </div>
+      </div>
+
+      <p id="count" class="count" aria-live="polite"></p>
+      <div id="list" class="list"></div>
+    </section>
+
+    <section id="guide" class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Guide pratique</h2>
+      <div class="guide-grid">
+        <article>
+          <h3>La roqya, c'est quoi ?</h3>
+          <p>La roqya consiste à réciter des versets du Coran et des invocations transmises par le Prophète ﷺ,
+             sur soi-même ou sur une autre personne, en demandant la guérison et la protection à Allah seul.
+             Elle est permise tant qu'elle ne contient aucune association (<em>shirk</em>) — Sahih Muslim 2200.</p>
+        </article>
+        <article>
+          <h3>Conditions générales</h3>
+          <ul>
+            <li><strong>Sincérité et confiance en Allah :</strong> c'est Allah qui guérit ; la roqya est une cause.</li>
+            <li><strong>Pureté :</strong> il est recommandé d'avoir les ablutions (wudû') pour réciter le Coran,
+                et d'être dans un endroit propre.</li>
+            <li><strong>Compréhension :</strong> utiliser des paroles connues et compréhensibles, sans talismans,
+                nœuds, formules obscures ni appel à autre qu'Allah.</li>
+            <li><strong>Régularité :</strong> les invocations du matin, du soir et du coucher protègent au quotidien.</li>
+            <li><strong>Patience :</strong> continuer à invoquer sans désespérer.</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Comment faire, d'après les textes</h3>
+          <ul>
+            <li><strong>Sur soi :</strong> souffler dans ses paumes, réciter Al-Ikhlâs, Al-Falaq et An-Nâs, puis passer
+                les mains sur le corps, trois fois (Bukhari 5017).</li>
+            <li><strong>Sur une douleur :</strong> poser la main sur l'endroit, dire « Bismillâh » 3 fois puis la formule
+                de refuge 7 fois (Muslim 2202).</li>
+            <li><strong>Sur un malade :</strong> passer la main droite et dire « Allâhumma rabba-n-nâs… » (Bukhari 5743),
+                ou réciter la Fâtiha en soufflant légèrement (Bukhari 5736).</li>
+          </ul>
+        </article>
+        <article>
+          <h3>À éviter</h3>
+          <ul>
+            <li>Les personnes qui demandent le nom de la mère, des objets personnels, ou qui prédisent l'avenir.</li>
+            <li>Les amulettes, papiers à porter ou formules incompréhensibles.</li>
+            <li>Abandonner un traitement médical au profit de la roqya.</li>
+          </ul>
+          <p class="small">Pour toute question religieuse précise, adressez-vous à une personne de science reconnue.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="sources" class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources et fiabilité</h2>
+      <ul id="sources-list"></ul>
+      <p class="small">Chaque hadith comporte un lien vers sunnah.com pour vérifier le texte et le numéro.
+        Les traductions sont des traductions du sens. La translittération est une aide approximative :
+        apprenez la bonne prononciation auprès d'un enseignant.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">Projet libre et non commercial · Données dans <code>data/ruqyah.json</code></div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="ruqyah-data" type="application/json">{{DATA}}</script>
+  <script src="static/app.js"></script>
+</body>
+</html>

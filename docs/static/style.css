@@ -1,0 +1,115 @@
+:root {
+  --bg: #f6f4ee;
+  --card: #ffffff;
+  --ink: #1f2a2a;
+  --muted: #5d6b6a;
+  --line: #e3ded2;
+  --accent: #2f6f5e;
+  --accent-soft: #e4efe9;
+  --gold: #a7852f;
+  --warn-bg: #fff6e0;
+  --warn-line: #e8cf8a;
+  --ar-size: 1.7rem;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121817; --card: #1b2321; --ink: #e8ece9; --muted: #9fb0ab; --line: #2c3634;
+    --accent: #7cc3ab; --accent-soft: #22322d; --gold: #d4b25e; --warn-bg: #2b2616; --warn-line: #5c4e22;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.site-header { background: linear-gradient(160deg, #234f44, #2f6f5e); color: #fff; padding: 2rem 0 0; text-align: center; }
+.basmala { font-family: "Amiri Quran", Amiri, serif; font-size: 1.8rem; margin: 0; color: #f3e3b3; }
+.site-header h1 { margin: .2rem 0 0; font-size: 2.2rem; letter-spacing: .04em; }
+.subtitle { margin: .2rem 0 1.2rem; opacity: .9; }
+.tabs { display: flex; justify-content: center; gap: .25rem; flex-wrap: wrap; }
+.tab { color: #fff; text-decoration: none; padding: .6rem 1rem; border-radius: 10px 10px 0 0; background: rgba(255,255,255,.08); }
+.tab:hover, .tab:focus-visible { background: rgba(255,255,255,.2); }
+
+.notice { margin: 1.25rem 0; padding: .9rem 1rem; background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: var(--radius); }
+
+.controls { background: var(--bg); padding: .75rem 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .controls { position: sticky; top: 0; z-index: 5; } }
+.search input {
+  width: 100%; padding: .8rem 1rem; font: inherit; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--card); color: var(--ink);
+}
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0; }
+.chip {
+  font: inherit; font-size: .9rem; padding: .35rem .8rem; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.toggles { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .92rem; color: var(--muted); align-items: center; }
+.toggles label { display: inline-flex; gap: .35rem; align-items: center; cursor: pointer; }
+.size input { width: 110px; }
+
+.count { color: var(--muted); font-size: .9rem; margin: .8rem 0; }
+.list { display: grid; gap: 1rem; }
+
+.card { scroll-margin-top: 220px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.card-head { display: flex; gap: .6rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.card h3 { margin: 0; font-size: 1.15rem; }
+.badges { display: flex; gap: .35rem; flex-wrap: wrap; }
+.badge { font-size: .75rem; padding: .15rem .55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+.badge.coran { background: #f4ecd6; color: #7d6218; }
+@media (prefers-color-scheme: dark) { .badge.coran { background: #3a3220; color: var(--gold); } }
+.ref { margin: .3rem 0 .8rem; color: var(--muted); font-size: .9rem; }
+
+.block { position: relative; margin: .6rem 0; }
+.block-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .2rem; }
+.arabic {
+  font-family: "Amiri Quran", Amiri, "Traditional Arabic", serif; font-size: var(--ar-size); line-height: 2.2;
+  text-align: right; background: var(--accent-soft); border-radius: 10px; padding: .6rem 1rem; margin: 0;
+}
+.arabic.hadith { font-family: Amiri, "Traditional Arabic", serif; }
+.translit { font-style: italic; color: var(--muted); margin: 0; }
+.trad { margin: 0; }
+.hide-ar .b-ar, .hide-tr .b-tr, .hide-fr .b-fr { display: none; }
+
+.meta-grid { display: grid; grid-template-columns: 1fr; gap: .6rem; margin-top: .8rem; }
+@media (min-width: 720px) { .meta-grid { grid-template-columns: 1fr 2fr; } }
+.meta-box { border: 1px dashed var(--line); border-radius: 10px; padding: .6rem .8rem; font-size: .95rem; }
+.meta-box h4 { margin: 0 0 .3rem; font-size: .85rem; color: var(--accent); }
+.meta-box ol { margin: 0; padding-left: 1.2rem; }
+.note { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--gold); padding-left: .7rem; margin: .8rem 0 0; }
+
+details.proofs { margin-top: .8rem; }
+details.proofs summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.proof { margin: .6rem 0 0; padding: .6rem .8rem; border-radius: 10px; background: var(--bg); font-size: .93rem; }
+.proof .arabic { font-size: calc(var(--ar-size) * .8); background: transparent; padding: .2rem 0; }
+.proof a { color: var(--accent); }
+
+.actions { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .8rem; }
+.btn {
+  font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink);
+}
+.btn:hover, .btn:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+.empty { text-align: center; color: var(--muted); padding: 2rem; }
+
+.guide, .sources { margin: 2.5rem 0; }
+.guide-grid { display: grid; gap: 1rem; }
+@media (min-width: 720px) { .guide-grid { grid-template-columns: 1fr 1fr; } }
+.guide article { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
+.guide h3 { margin-top: 0; color: var(--accent); }
+.small { font-size: .88rem; color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.2rem 0; color: var(--muted); font-size: .85rem; text-align: center; }
+.toast {
+  position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%) translateY(150%);
+  background: var(--ink); color: var(--bg); padding: .55rem 1rem; border-radius: 999px; transition: transform .2s; visibility: hidden;
+}
+.toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
+mark { background: #f3e3b3; color: inherit; border-radius: 3px; }
