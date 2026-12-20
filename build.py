@@ -15,6 +15,7 @@ import functools
 import html
 import http.server
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -69,12 +70,36 @@ def validate(doc: dict) -> list[str]:
     return errors
 
 
+AYAH_COUNTS = {112: 4, 113: 5, 114: 6}  # sourates complètes utilisées hors du Coran (fiche hadith)
+REF_RE = re.compile(r"(\d{1,3}):(\d{1,3})(?:-(\d{1,3}))?")
+
+
+def audio_ayat(entry: dict) -> list[list[int]]:
+    """Liste [sourate, verset] à jouer pour une fiche, déduite de la référence coranique."""
+    if entry.get("audio_ayat"):
+        refs = entry["audio_ayat"]
+    elif entry.get("type") == "coran":
+        refs = [[int(a), int(b), int(c or b)] for a, b, c in REF_RE.findall(entry["reference"])]
+    else:
+        return []
+    out: list[list[int]] = []
+    for sura, start, end in refs:
+        # basmala (1:1) avant une sourate lue depuis son début, sauf Al-Fâtiha et At-Tawba
+        if start == 1 and sura not in (1, 9):
+            out.append([1, 1])
+        out.extend([sura, n] for n in range(start, end + 1))
+    return out
+
+
 def build() -> None:
     doc = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     errors = validate(doc)
     if errors:
         print("Erreurs dans data/ruqyah.json :", *errors, sep="\n  - ")
         sys.exit(1)
+
+    for e in doc["entrees"]:
+        e["audio"] = audio_ayat(e)
 
     if OUT.exists():
         shutil.rmtree(OUT)

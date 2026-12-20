@@ -114,6 +114,8 @@
       ${proofs ? `<details class="proofs"><summary>Preuve(s) et référence(s) — ${e.preuves.length}</summary>${proofs}</details>` : ""}
 
       <div class="actions">
+        <button class="btn play" data-play="${esc(e.id)}">${e.audio && e.audio.length ? "🔊 Écouter la récitation" : "🔊 Écouter (voix de synthèse)"}</button>
+        <span class="play-status" data-status="${esc(e.id)}"></span>
         <button class="btn" data-copy="ar" data-id="${esc(e.id)}">📋 Copier l'arabe</button>
         <button class="btn" data-copy="all" data-id="${esc(e.id)}">📋 Copier tout</button>
         <button class="btn" data-share="${esc(e.id)}">🔗 Lien</button>
@@ -187,6 +189,10 @@
   $("#list").addEventListener("click", (ev) => {
     const b = ev.target.closest("button");
     if (!b) return;
+    if (b.dataset.play) {
+      togglePlay(b.dataset.play);
+      return;
+    }
     if (b.dataset.share) {
       const url = location.href.split("#")[0] + "#" + b.dataset.share;
       copy(url);
@@ -201,6 +207,92 @@
          "", "Répétitions : " + e.nombre_repetitions].join("\n")
       );
   });
+
+  // ---------- audio ----------
+  const player = { id: null, audio: null, token: 0 };
+  const pad = (n) => String(n).padStart(3, "0");
+
+  function setStatus(id, txt) {
+    const el = document.querySelector(`[data-status="${id}"]`);
+    if (el) el.textContent = txt;
+    const btn = document.querySelector(`[data-play="${id}"]`);
+    if (btn) {
+      const e = data.entrees.find((x) => x.id === id);
+      const label = e && e.audio && e.audio.length ? "🔊 Écouter la récitation" : "🔊 Écouter (voix de synthèse)";
+      btn.textContent = txt ? "⏹ Arrêter" : label;
+    }
+  }
+
+  function stopPlay() {
+    player.token++;
+    if (player.audio) { player.audio.pause(); player.audio.src = ""; player.audio = null; }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (player.id) setStatus(player.id, "");
+    player.id = null;
+  }
+
+  function togglePlay(id) {
+    const wasSame = player.id === id;
+    stopPlay();
+    if (wasSame) return;
+    const e = data.entrees.find((x) => x.id === id);
+    if (!e) return;
+    player.id = id;
+    const repeat = parseInt($("#repeat").value, 10) || 1;
+    if (e.audio && e.audio.length) playAyat(e, repeat, player.token);
+    else speak(e, repeat, player.token);
+  }
+
+  function playAyat(e, repeat, token) {
+    const reciter = $("#reciter").value;
+    const total = e.audio.length;
+    let i = 0, round = 1;
+    const next = () => {
+      if (token !== player.token) return;
+      if (i >= total) { i = 0; round++; }
+      if (round > repeat) { stopPlay(); toast("Récitation terminée"); return; }
+      const [s, a] = e.audio[i];
+      setStatus(e.id, `Verset ${i + 1}/${total}` + (repeat > 1 ? ` · ${round}/${repeat}` : ""));
+      const au = new Audio(`https://everyayah.com/data/${reciter}/${pad(s)}${pad(a)}.mp3`);
+      player.audio = au;
+      i++;
+      au.onended = next;
+      au.onerror = () => { if (token === player.token) { stopPlay(); toast("Audio indisponible (connexion ?)"); } };
+      au.play().catch(() => { if (token === player.token) { stopPlay(); toast("Lecture bloquée par le navigateur"); } });
+    };
+    next();
+  }
+
+  function speak(e, repeat, token) {
+    if (!("speechSynthesis" in window)) { stopPlay(); toast("Synthèse vocale non disponible"); return; }
+    const voices = speechSynthesis.getVoices();
+    const voice = voices.find((v) => /^ar/i.test(v.lang));
+    if (voices.length && !voice) toast("Aucune voix arabe installée : la lecture peut être incorrecte");
+    const text = e.texte_arabe.replace(/\([^)]*\)/g, "").replace(/—/g, "،");
+    let round = 1;
+    const once = () => {
+      if (token !== player.token) return;
+      if (round > repeat) { stopPlay(); return; }
+      setStatus(e.id, repeat > 1 ? `Lecture ${round}/${repeat}` : "Lecture…");
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = voice ? voice.lang : "ar-SA";
+      if (voice) u.voice = voice;
+      u.rate = 0.85;
+      u.onend = () => { round++; once(); };
+      u.onerror = () => { if (token === player.token) stopPlay(); };
+      speechSynthesis.speak(u);
+    };
+    once();
+  }
+  if ("speechSynthesis" in window) speechSynthesis.getVoices();
+
+  // les préférences audio sont mémorisées
+  ["reciter", "repeat"].forEach((k) => {
+    if (prefs[k]) $(`#${k}`).value = prefs[k];
+    $(`#${k}`).addEventListener("change", (ev) => { prefs[k] = ev.target.value; savePrefs(); });
+  });
+  $("#q").addEventListener("input", stopPlay);
+  $("#chips").addEventListener("click", stopPlay);
 
   applyPrefs();
   renderChips();

@@ -43,6 +43,20 @@
           <label><input type="checkbox" id="show-ar" checked> Arabe</label>
           <label><input type="checkbox" id="show-tr" checked> Translittération</label>
           <label><input type="checkbox" id="show-fr" checked> Traduction</label>
+          <label>🎙️ Récitateur
+            <select id="reciter">
+              <option value="Alafasy_128kbps">Mishary Al-Afasy</option>
+              <option value="Husary_128kbps">Mahmoud Al-Husary</option>
+              <option value="Abdul_Basit_Murattal_192kbps">Abdul Basit (murattal)</option>
+            </select>
+          </label>
+          <label>🔁 Répéter
+            <select id="repeat">
+              <option value="1">1 fois</option>
+              <option value="3">3 fois</option>
+              <option value="7">7 fois</option>
+            </select>
+          </label>
           <label class="size">Taille arabe
             <input type="range" id="ar-size" min="1.2" max="2.6" step="0.1" value="1.7">
           </label>
@@ -101,6 +115,8 @@
       <h2 id="sources-title">Sources et fiabilité</h2>
       <ul id="sources-list"></ul>
       <p class="small">Chaque hadith comporte un lien vers sunnah.com pour vérifier le texte et le numéro.
+        Audio des versets : récitations de <a href="https://everyayah.com" target="_blank" rel="noopener">everyayah.com</a>.
+        Les invocations des hadiths sont lues par la voix de synthèse arabe de votre appareil (prononciation approximative).
         Les traductions sont des traductions du sens. La translittération est une aide approximative :
         apprenez la bonne prononciation auprès d'un enseignant.</p>
     </section>

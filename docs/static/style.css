@@ -114,3 +114,7 @@ details.proofs summary { cursor: pointer; color: var(--accent); font-weight: 500
 .toast.show { transform: translateX(-50%) translateY(0); visibility: visible; }
 mark { background: #f3e3b3; color: inherit; border-radius: 3px; }
 .badge.grade { margin: 0 .2rem; }
+.toggles select { font: inherit; font-size: .88rem; padding: .2rem .4rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.btn.play { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.play:hover, .btn.play:focus-visible { color: #fff; opacity: .9; }
+.play-status { align-self: center; font-size: .85rem; color: var(--accent); }

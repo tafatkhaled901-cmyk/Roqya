@@ -60,6 +60,13 @@ Chaque preuve a un champ `degre` (ex. « Sahih (recueil authentique) », « Hasa
 `build.py` refuse de générer le site si un champ manque, si une catégorie est inconnue,
 ou si un hadith n'a pas de preuve avec lien de vérification.
 
+## Écoute audio
+
+Chaque fiche a un bouton **🔊 Écouter** :
+- **Versets du Coran** : récitation verset par verset depuis [everyayah.com](https://everyayah.com) (Al-Afasy, Al-Husary ou Abdul Basit, au choix). Les versets à jouer sont déduits automatiquement de la `reference` par `build.py` (champ `audio` dans `docs/data.json`) ; une fiche hadith peut préciser `audio_ayat` (ex. `[[112,1,4]]`).
+- **Invocations des hadiths** : lues par la voix de synthèse arabe de l'appareil (prononciation approximative).
+- Le menu « Répéter » permet d'écouter 1, 3 ou 7 fois.
+
 ## Sources et fiabilité
 
 | Contenu | Source |

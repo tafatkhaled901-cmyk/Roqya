@@ -1140,7 +1140,24 @@
         "Réciter les trois sourates à la suite, trois fois, le matin.",
         "Faire de même le soir."
       ],
-      "note": ""
+      "note": "",
+      "audio_ayat": [
+        [
+          112,
+          1,
+          4
+        ],
+        [
+          113,
+          1,
+          5
+        ],
+        [
+          114,
+          1,
+          6
+        ]
+      ]
     },
     {
       "id": "afini-fi-badani",
